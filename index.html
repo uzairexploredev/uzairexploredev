@@ -46,7 +46,7 @@
     .primary { background: linear-gradient(110deg, var(--accent), #6e83ff); color: white; border: 0; }
     .secondary { background: var(--surface); color: var(--text); }
     .hero-card { background: radial-gradient(circle at 80% 10%, rgba(139,124,255,.24), transparent 40%), var(--surface); border: 1px solid var(--line); border-radius: 28px; padding: 34px; box-shadow: var(--shadow); position: relative; overflow: hidden; }
-    .avatar { width: 112px; height: 112px; border-radius: 30px; display: grid; place-items: center; font-size: 2.4rem; font-weight: 800; color: white; background: linear-gradient(135deg, var(--accent), var(--accent-2)); margin-bottom: 25px; }
+    .avatar { width: 148px; height: 148px; display: block; object-fit: cover; border-radius: 28px; border: 1px solid var(--line); box-shadow: 0 12px 35px rgba(0,0,0,.22); margin-bottom: 25px; }
     .status { display: inline-flex; align-items: center; gap: 8px; color: var(--accent-2); font-size: .85rem; font-weight: 700; }
     .status::before { content: ""; width: 8px; height: 8px; background: var(--accent-2); border-radius: 50%; box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent-2) 15%, transparent); }
     .mini-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 25px; }
@@ -80,6 +80,13 @@
     .tag { font-size: .76rem; color: var(--accent-2); background: color-mix(in srgb, var(--accent-2) 10%, transparent); padding: 5px 10px; border-radius: 99px; }
     .project p { color: var(--muted); }
     .project a { color: var(--accent); font-weight: 700; font-size: .9rem; }
+    .social-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+    .social-card { display: flex; align-items: center; gap: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 19px; transition: transform .2s, border-color .2s; }
+    .social-card:hover { transform: translateY(-4px); border-color: var(--accent); }
+    .social-icon { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 13px; background: var(--surface-2); font-size: 1.25rem; font-weight: 800; }
+    .social-card strong { display: block; }
+    .social-card small { color: var(--muted); }
+    .social-card .arrow { margin-left: auto; color: var(--accent); }
     .contact-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 22px; }
     .contact-link { display: block; padding: 14px 0; border-bottom: 1px solid var(--line); color: var(--muted); overflow-wrap: anywhere; }
     .contact-link strong { color: var(--text); display: block; }
@@ -94,6 +101,7 @@
     .reveal.visible { opacity: 1; transform: none; }
     @media (max-width: 780px) {
       .hero, .about-grid, .contact-grid { grid-template-columns: 1fr; }
+      .social-grid { grid-template-columns: 1fr 1fr; }
       .hero { min-height: auto; padding: 70px 0; gap: 30px; }
       .hero-card { max-width: 520px; }
       .skills { grid-template-columns: repeat(2, 1fr); }
@@ -104,7 +112,7 @@
     @media (max-width: 520px) {
       .container { width: min(100% - 30px, 1100px); }
       h1 { letter-spacing: -1.8px; }
-      .skills, .project-grid { grid-template-columns: 1fr; }
+      .skills, .project-grid, .social-grid { grid-template-columns: 1fr; }
       section { padding: 65px 0; }
       .hero-card { padding: 25px; }
     }
@@ -121,7 +129,7 @@
       <a class="logo" href="#home">Uzair<span>.</span></a>
       <div class="nav-links" id="navLinks">
         <a href="#about">About</a><a href="#skills">Skills</a><a href="#education">Education</a>
-        <a href="#projects">Projects</a><a href="#contact">Contact</a>
+        <a href="#projects">Projects</a><a href="#socials">Socials</a><a href="#contact">Contact</a>
       </div>
       <div class="nav-actions">
         <button class="icon-btn" id="themeBtn" aria-label="Switch colour theme" title="Switch theme">☼</button>
@@ -143,7 +151,7 @@
         </div>
       </div>
       <aside class="hero-card">
-        <div class="avatar" aria-label="Initials UM">UM</div>
+        <img class="avatar" src="assets/uzair-profile.webp" alt="Uzair Explore personal brand profile logo">
         <div class="status">Learning and building</div>
         <h2 style="margin:12px 0 4px">Uzair Mohammadi</h2>
         <p style="margin:0;color:var(--muted)">Aspiring Software Developer</p>
@@ -225,6 +233,23 @@
             <div class="tag-row"><span class="tag">Your technology</span><span class="tag">Your idea</span></div>
             <a href="#contact">Ask me about my work ↗</a>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="socials">
+      <div class="container reveal">
+        <div class="section-head"><div class="eyebrow">Find me online</div><h2>Connect With Me</h2><p>Follow my learning journey and explore my work on these platforms.</p></div>
+        <div class="social-grid">
+          <a class="social-card" href="https://github.com/uzairexploredev" target="_blank" rel="noopener noreferrer" aria-label="Visit Uzair's GitHub profile">
+            <span class="social-icon">GH</span><span><strong>GitHub</strong><small>@uzairexploredev</small></span><span class="arrow">↗</span>
+          </a>
+          <a class="social-card" href="https://www.linkedin.com/in/uzair-nazir-2686a4439/" target="_blank" rel="noopener noreferrer" aria-label="Visit Uzair's LinkedIn profile">
+            <span class="social-icon">in</span><span><strong>LinkedIn</strong><small>Professional profile</small></span><span class="arrow">↗</span>
+          </a>
+          <a class="social-card" href="https://www.instagram.com/uzairexplore/" target="_blank" rel="noopener noreferrer" aria-label="Visit Uzair's Instagram profile">
+            <span class="social-icon">◎</span><span><strong>Instagram</strong><small>@uzairexplore</small></span><span class="arrow">↗</span>
+          </a>
         </div>
       </div>
     </section>
